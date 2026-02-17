@@ -2,7 +2,7 @@
 export default function Home() {
   return (
     <div className="p-10">
-      <button className="btn btn-primary">daisyUI is Ready</button>
+      <button className="btn btn-secondary">daisyUI is Ready</button>
     </div>
   );
 }
