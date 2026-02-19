@@ -3,7 +3,11 @@ import { Geist, Geist_Mono } from "next/font/google";
 import "./globals.css";
 import Sidebar from "@/components/Sidebar";
 import Navbar from "@/components/Navbar";
-import { SidebarProvider, SidebarTrigger } from "@/components/ui/sidebar";
+import {
+  SidebarProvider,
+  SidebarTrigger,
+  SidebarInset,
+} from "@/components/ui/sidebar";
 import { AppSidebar } from "@/components/app-sidebar";
 
 const geistSans = Geist({
@@ -48,10 +52,15 @@ export default function RootLayout({
         </div> */}
         <SidebarProvider>
           <AppSidebar />
-          <main className="flex-1 overflow-auto border border-red-500">
-            {/* <SidebarTrigger className="border border-red-500 z-50" /> */}
-            {children}
-          </main>
+          <SidebarInset className="relative">
+            <div className="z-40 absolute top-4.75 left-0">
+              <SidebarTrigger />
+            </div>
+            <div className="z-0">
+              <Navbar />
+              {children}
+            </div>
+          </SidebarInset>
         </SidebarProvider>
       </body>
     </html>

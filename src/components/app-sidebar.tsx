@@ -21,6 +21,7 @@ import {
   CollapsibleTrigger,
 } from "@/components/ui/collapsible";
 import { menuData, MenuItem } from "@/lib/sidebar-data";
+import { Underdog } from "next/font/google";
 
 export function AppSidebar() {
   // Recursive renderer
@@ -37,7 +38,9 @@ export function AppSidebar() {
             <CollapsibleTrigger asChild>
               <SidebarMenuButton className="w-full flex items-center gap-2">
                 {item.icon && (
-                  <span className="material-symbols-outlined">{item.icon}</span>
+                  <span className="material-symbols-outlined text-base!">
+                    {item.icon}
+                  </span>
                 )}
                 <span className="flex-1">{item.title}</span>
 
@@ -84,22 +87,20 @@ export function AppSidebar() {
   };
 
   return (
-    <div className="flex">
-      <Sidebar>
-        <SidebarHeader />
+    <Sidebar collapsible="icon" variant="sidebar" className="border-gray-400">
+      <SidebarHeader />
 
-        <SidebarContent>
-          <SidebarGroup>
-            <SidebarMenu>
-              {menuData.map((item) => (
-                <RenderMenuItem key={item.title} item={item} />
-              ))}
-            </SidebarMenu>
-          </SidebarGroup>
-        </SidebarContent>
+      <SidebarContent>
+        <SidebarGroup>
+          <SidebarMenu>
+            {menuData.map((item) => (
+              <RenderMenuItem key={item.title} item={item} />
+            ))}
+          </SidebarMenu>
+        </SidebarGroup>
+      </SidebarContent>
 
-        <SidebarFooter />
-      </Sidebar>
-    </div>
+      <SidebarFooter />
+    </Sidebar>
   );
 }
