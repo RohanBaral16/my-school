@@ -3,6 +3,8 @@ import { Geist, Geist_Mono } from "next/font/google";
 import "./globals.css";
 import Sidebar from "@/components/Sidebar";
 import Navbar from "@/components/Navbar";
+import { SidebarProvider, SidebarTrigger } from "@/components/ui/sidebar";
+import { AppSidebar } from "@/components/app-sidebar";
 
 const geistSans = Geist({
   variable: "--font-geist-sans",
@@ -26,10 +28,16 @@ export default function RootLayout({
 }>) {
   return (
     <html lang="en">
+      <head>
+        <link
+          rel="stylesheet"
+          href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200"
+        />
+      </head>
       <body
-        className={`${geistSans.variable} ${geistMono.variable} antialiased h-dvh`}
+        className={`${geistSans.variable} ${geistMono.variable} antialiased `}
       >
-        <div className="flex flex-col w-full h-full">
+        {/* <div className="flex flex-col w-full h-full">
           <Navbar/>
           <div className="flex h-full">
          <Sidebar/>
@@ -37,7 +45,14 @@ export default function RootLayout({
            {children}
          </div>
        </div>
-        </div>
+        </div> */}
+        <SidebarProvider>
+          <AppSidebar />
+          <main className="flex-1 overflow-auto border border-red-500">
+            {/* <SidebarTrigger className="border border-red-500 z-50" /> */}
+            {children}
+          </main>
+        </SidebarProvider>
       </body>
     </html>
   );

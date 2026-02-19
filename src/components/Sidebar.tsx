@@ -1,42 +1,51 @@
-'use client'
-import Link from "next/link"
-export default function Sidebar(){
-    return(
-        <ul className="menu bg-base-200 rounded-box w-56 h-full">
-  <li>
-    <a>Administration</a>
-    <ul>
-      <li><Link href={"#"}>Student</Link>
-      <ul>
-        <li><Link href={"#"}>Profiles</Link></li>
-        <li><Link href={"#"}>Enrollment</Link></li>
-      </ul>
-      </li>
-      <li><Link href={"#"}>Teacher</Link>
-        <ul>
-          <li><Link href={"#"}>Profiles</Link></li>
-          <li><Link href={"#"}>Subject Assignment</Link></li>
-          <li><Link href={"#"}>Class Teacher Assignment</Link></li>
-        </ul>
-      </li>
-      <li><Link href={"#"}>Classes / Grades</Link></li>
-    </ul>
+import Link from "next/link";
+import { menuData, MenuItem } from "@/lib/sidebar-data";
+
+// Recursive component to handle nesting
+const NavGroup = ({ item }: { item: MenuItem }) => {
+  const hasChildren = item.children && item.children.length > 0;
+
+  return (
+    <li>
+      {hasChildren ? (
+        <details>
+          <summary>
+            {item.icon && (
+              <span className="material-symbols-outlined">
+                {item.icon}
+              </span>
+            )}
+            {item.title}
+          </summary>
+
+          <ul>
+            {item.children!.map((child: MenuItem, index) => (
+              <NavGroup key={index} item={child} />
+            ))}
+          </ul>
+        </details>
+      ) : (
+        <Link href={item.href || "#"}>
+          {item.icon && (
+            <span className="material-symbols-outlined">
+              {item.icon}
+            </span>
+          )}
+          {item.title}
+        </Link>
+      )}
     </li>
-  <li>
-    <a>Parent</a>
-    <ul>
-      <li><a>Submenu 1</a></li>
-      <li><a>Submenu 2</a></li>
-      <li>
-        <a>Parent</a>
-        <ul>
-          <li><a>Submenu 1</a></li>
-          <li><a>Submenu 2</a></li>
-        </ul>
-      </li>
-    </ul>
-  </li>
-  <li><a>Item 3</a></li>
-</ul>
-    )
+  );
+};
+
+export default function Sidebar() {
+  return (
+    <div className="h-full border-r border-base-300 bg-base-200">
+      <ul className="menu w-64 p-4 gap-1">
+        {menuData.map((item, index) => (
+          <NavGroup key={index} item={item} />
+        ))}
+      </ul>
+    </div>
+  );
 }
