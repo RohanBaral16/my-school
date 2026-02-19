@@ -1,6 +1,6 @@
 export default function Navbar() {
   return (
-    <div className="navbar bg-base-100 shadow-sm px-5">
+    <div className="navbar bg-[#fafafa] shadow-sm px-5">
       <div className="flex-1">
         <a className="btn btn-ghost text-xl">Mero School</a>
       </div>
