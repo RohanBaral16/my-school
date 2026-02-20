@@ -1,8 +1,17 @@
 "use client";
 
 import { useSelector } from "react-redux";
+import { useAuth } from "@/hooks/authHooks";
+import { redirect } from "next/navigation";
+
 export default function Navbar() {
   const { isAuthenticated, User } = useSelector((state: any) => state.user);
+  const { logoutUser } = useAuth();
+
+  async function logout() {
+    await logoutUser();
+    redirect("/");
+  }
 
   return (
     <div className="navbar bg-[#fafafa] shadow-sm px-5">
@@ -23,10 +32,7 @@ export default function Navbar() {
               className="btn btn-ghost btn-circle avatar"
             >
               <div className="w-10 rounded-full">
-                <img
-                  alt="Tailwind CSS Navbar component"
-                  src="https://img.daisyui.com/images/stock/photo-1534528741775-53994a69daeb.webp"
-                />
+                <span className="material-symbols-outlined">person</span>
               </div>
             </div>
             <ul
@@ -42,7 +48,7 @@ export default function Navbar() {
               <li>
                 <a>Settings</a>
               </li>
-              <li>
+              <li role="button" onClick={async () => await logout()}>
                 <a>Logout</a>
               </li>
             </ul>

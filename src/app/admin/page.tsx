@@ -10,6 +10,7 @@ export default function AdminDashBoard(): React.ReactNode {
 
   const studentCardData: studentCardDataType = {
     title: "Students",
+    icon: "person_play",
     details: [
       {
         title: "Total Students",
@@ -32,6 +33,7 @@ export default function AdminDashBoard(): React.ReactNode {
 
   const teacherCardData: studentCardDataType = {
     title: "Teachers",
+    icon: "clinical_notes",
     details: [
       {
         title: "Total Teachers",

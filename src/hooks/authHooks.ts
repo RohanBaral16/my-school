@@ -1,8 +1,7 @@
 "use client";
-import api from "./apiClient";
+import api from "../lib/apiClient";
 import { useDispatch } from "react-redux";
 import { setCredentials, logout } from "@/features/user/userSlice";
-import { access } from "fs";
 
 export const useAuth = () => {
   const dispatch = useDispatch();
@@ -38,9 +37,13 @@ export const useAuth = () => {
     }
   };
 
-  const logoutUser = () => {
-    dispatch(logout());
-    localStorage.removeItem("refresh");
+  const logoutUser = async () => {
+    try {
+      dispatch(logout());
+      localStorage.removeItem("refresh");
+    } catch (error) {
+      console.log(error ? error : "logout User error");
+    }
   };
 
   return { loginUser, logoutUser };

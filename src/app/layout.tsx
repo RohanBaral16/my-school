@@ -2,15 +2,12 @@ import type { Metadata } from "next";
 import { Geist, Geist_Mono } from "next/font/google";
 import "./globals.css";
 import Navbar from "@/components/Navbar";
-import {
-  SidebarProvider,
-  SidebarTrigger,
-  SidebarInset,
-} from "@/components/ui/sidebar";
+import { SidebarProvider, SidebarInset } from "@/components/ui/sidebar";
 import { AppSidebar } from "@/components/app-sidebar";
 import { TooltipProvider } from "@radix-ui/react-tooltip";
 
 import Providers from "./providers";
+import SidebarTriggerWrapper from "./wrapper/sidebar-trigger-wrapper";
 
 const geistSans = Geist({
   variable: "--font-geist-sans",
@@ -49,9 +46,9 @@ export default function RootLayout({
               <AppSidebar />
               <SidebarInset className="relative">
                 <div className="z-40 absolute top-4.75 left-0">
-                  <SidebarTrigger />
+                  <SidebarTriggerWrapper />
                 </div>
-                <div className="z-0">
+                <div className="z-0 ">
                   <Navbar />
                   {children}
                 </div>

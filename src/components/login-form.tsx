@@ -20,7 +20,7 @@ import { Input } from "@/components/ui/input";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { useForm, Controller } from "react-hook-form";
 import * as z from "zod";
-import { useAuth } from "@/lib/authHooks";
+import { useAuth } from "@/hooks/authHooks";
 import { redirect } from "next/navigation";
 import { useSelector } from "react-redux";
 import { useRouter } from "next/navigation";
@@ -80,7 +80,7 @@ export function LoginForm({
         <CardHeader>
           <CardTitle>Login to your account</CardTitle>
           <CardDescription>
-            Enter your email below to login to your account
+            Enter your username & password below to login to your account
           </CardDescription>
         </CardHeader>
         <CardContent>
@@ -127,12 +127,12 @@ export function LoginForm({
                 control={form.control}
                 render={({ field, fieldState }) => (
                   <Field data-invalid={fieldState.invalid}>
-                    <FieldLabel htmlFor="email">Email</FieldLabel>
+                    <FieldLabel htmlFor="email">Username</FieldLabel>
                     <Input
                       {...field}
                       id="email"
                       type="text"
-                      placeholder="m@example.com"
+                      placeholder="my_username"
                       autoComplete="off"
                       aria-invalid={fieldState.invalid}
                     />
@@ -163,6 +163,7 @@ export function LoginForm({
                       id="password"
                       type="password"
                       autoComplete="off"
+                      placeholder="********"
                       aria-invalid={fieldState.invalid}
                     />
                     {fieldState.error && (
