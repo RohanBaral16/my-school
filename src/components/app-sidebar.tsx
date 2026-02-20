@@ -25,7 +25,10 @@ import { menuData, MenuItem } from "@/lib/sidebar-data";
 import { Underdog } from "next/font/google";
 import { LinkToolTip } from "./link-tooltip";
 
+import { useSelector } from "react-redux";
+
 export function AppSidebar() {
+  const { isAuthenticated, user } = useSelector((state: any) => state.user);
   // Recursive renderer
   const { state, setOpen } = useSidebar();
 
@@ -108,6 +111,10 @@ export function AppSidebar() {
       </LinkToolTip>
     );
   };
+
+  if (!isAuthenticated) {
+    return <></>;
+  }
 
   return (
     <Sidebar

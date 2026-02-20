@@ -1,7 +1,6 @@
 import type { Metadata } from "next";
 import { Geist, Geist_Mono } from "next/font/google";
 import "./globals.css";
-import Sidebar from "@/components/Sidebar";
 import Navbar from "@/components/Navbar";
 import {
   SidebarProvider,
@@ -10,6 +9,8 @@ import {
 } from "@/components/ui/sidebar";
 import { AppSidebar } from "@/components/app-sidebar";
 import { TooltipProvider } from "@radix-ui/react-tooltip";
+
+import Providers from "./providers";
 
 const geistSans = Geist({
   variable: "--font-geist-sans",
@@ -32,7 +33,7 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en">
+    <html lang="en" suppressHydrationWarning>
       <head>
         <link
           rel="stylesheet"
@@ -42,29 +43,22 @@ export default function RootLayout({
       <body
         className={`${geistSans.variable} ${geistMono.variable} antialiased `}
       >
-        {/* <div className="flex flex-col w-full h-full">
-          <Navbar/>
-          <div className="flex h-full">
-         <Sidebar/>
-         <div className="border border-red-400 w-full">
-           {children}
-         </div>
-       </div>
-        </div> */}
-        <TooltipProvider>
-          <SidebarProvider>
-            <AppSidebar />
-            <SidebarInset className="relative">
-              <div className="z-40 absolute top-4.75 left-0">
-                <SidebarTrigger />
-              </div>
-              <div className="z-0">
-                <Navbar />
-                {children}
-              </div>
-            </SidebarInset>
-          </SidebarProvider>
-        </TooltipProvider>
+        <Providers>
+          <TooltipProvider>
+            <SidebarProvider>
+              <AppSidebar />
+              <SidebarInset className="relative">
+                <div className="z-40 absolute top-4.75 left-0">
+                  <SidebarTrigger />
+                </div>
+                <div className="z-0">
+                  <Navbar />
+                  {children}
+                </div>
+              </SidebarInset>
+            </SidebarProvider>
+          </TooltipProvider>
+        </Providers>
       </body>
     </html>
   );

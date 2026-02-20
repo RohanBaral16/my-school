@@ -16,7 +16,7 @@ export const menuData: MenuItem[] = [
       {
         title: "Academic Year",
         icon: "history_edu",
-        href: "#",
+        href: "/admin/academic-year",
         description: "Manage the academic year configuration",
       },
       {
@@ -48,7 +48,7 @@ export const menuData: MenuItem[] = [
           },
           {
             title: "Subject Assignment",
-            href: "/admin/teachers/subject",
+            href: "/admin/teachers/subject-assignment",
             description: "Assign subjects to teachers",
           },
         ],
